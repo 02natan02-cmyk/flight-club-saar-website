@@ -13,6 +13,7 @@ PAGES = [
   ('termin.html', 'Hallenabend planen · Flight Club Saar e. V.', 'Der Abendplan fürs Hallenfliegen: Piloten eintragen, Kanäle ohne Störungen zuteilen, Flugzeiten einteilen und vor Ort live steuern.', 'halle', ['termin']),
   ('spots.html', 'FPV-Spots im Saarland · Flight Club Saar e. V.', 'Unsere FPV-Spots im Saarland mit Route per Klick, Bewertungen und Spot-Vorschlag. Mit den Regeln, die für jeden Piloten gelten.', 'spots', ['leaflet', 'spots']),
   ('wissen.html', 'FPV-Wissen · Flight Club Saar e. V.', 'FPV einfach erklärt: Bauteile einer Drohne in 3D, Schaltplan zum Anklicken, Videosysteme, Kanäle und der Weg vom Simulator zum ersten Flug.', 'wissen', ['three', 'wissen']),
+  ('regeln.html', 'Drohnenführerschein A1/A3 & Regeln · Flight Club Saar', 'Drohnenführerschein A1/A3 und A2, e-ID, Versicherung über DMFV oder DMO, FPV mit Spotter und Verbotszonen: einfach erklärt mit allen offiziellen Links.', 'regeln', ['regeln']),
   ('werkstatt.html', 'Betaflight & Löten · Flight Club Saar e. V.', 'Betaflight einfach erklärt: Version, Flashen, die wichtigsten Einstellungen, dazu Löten Schritt für Schritt. Mit Animationen und Videos.', 'werkstatt', ['werkstatt']),
   ('hilfe.html', 'Technik-Hilfe · Flight Club Saar e. V.', 'Der FPV-Doktor hilft bei Betaflight, VTX, ELRS, Kanälen und Kompatibilität. Plus Forum-Fragen an den Verein.', 'hilfe', ['hilfe']),
   ('mitglied.html', 'Mitglied werden im FPV-Verein · Flight Club Saar e. V.', 'Online-Mitgliedsantrag mit SEPA-Lastschrift: 30 € im Jahr, 20 € unter 18, einmalig 20 € Aufnahme. Plus deine Mitgliedskarte zum Mitnehmen.', 'mitglied', ['mitglied']),
@@ -37,6 +38,7 @@ MI = {
  'filmen': '<rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/><circle cx="9.5" cy="12" r="2.4"/>',
  'crew': '<circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M2.8 19c.9-3 2.9-4.5 5.2-4.5s4.3 1.5 5.2 4.5M13.6 15.2c.8-.6 1.8-1 2.9-1 2 0 3.6 1.3 4.3 3.8"/>',
  'markt': '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9c0 1.6 1.3 2.6 3 2.6S9 10.6 9 9c0 1.6 1.3 2.6 3 2.6S15 10.6 15 9c0 1.6 1.3 2.6 3 2.6S21 10.6 21 9"/>',
+ 'regeln': '<rect x="4" y="5" width="16" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16.2c.7-1.5 1.8-2.2 3-2.2s2.3.7 3 2.2M14 10h3.5M14 13.5h2.5"/><path d="M17.5 3.5l1.5 1.5 3-3"/>',
  'start': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M7.5 12h9"/>',
  'werkstatt': '<path d="M4 20l7-7"/><path d="M13.5 6.5l4 4-6 6-4-4z"/><path d="M17.5 2.5l4 4-2 2-4-4z"/><circle cx="6" cy="18" r="1"/>',
  'bau': '<path d="M14.5 6.5l3 3-8 8H6.5v-3z"/><path d="M13 8l3 3"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M17.5 13.5v1.5M17.5 20v1.5M13.5 17.5H15M20 17.5h1.5"/>',
@@ -50,6 +52,7 @@ MENU = [
               ('spots.html', 'spots', 'Spot-Karte', 'Wo wir draußen fliegen, mit Route, Regeln und Bewertungen'),
               ('simulator.html', 'sim', 'FPV-Simulator', 'Mit Funke, Controller oder Handy im Browser fliegen')]),
  ('Lernen', [('wissen.html', 'wissen', 'FPV lernen', 'Neu dabei? Drohne in 3D, Schaltplan, dein erster Flug'),
+              ('regeln.html', 'regeln', 'Führerschein & Regeln', 'A1/A3, e-ID, Versicherung, wo du fliegen darfst'),
               ('bau.html', 'bau', 'Bau deine Drohne', 'Teile wählen, Lötplan, im Simulator fliegen'),
               ('werkstatt.html', 'werkstatt', 'Betaflight & Löten', 'Einrichten und Löten, Schritt für Schritt'),
               ('hilfe.html', 'hilfe', 'Technik-Hilfe', 'Kopter armt nicht? Der FPV-Doktor hilft'),
@@ -109,7 +112,7 @@ def crumbs(file, title, url):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '</script>\n'
 
 def nav(key):
-    top = {'termin': 'halle', 'werkstatt': 'wissen', 'hilfe': 'wissen', 'bau': 'wissen', 'filmen': 'wissen', 'markt': 'crew'}.get(key, key)
+    top = {'termin': 'halle', 'werkstatt': 'wissen', 'hilfe': 'wissen', 'bau': 'wissen', 'filmen': 'wissen', 'regeln': 'wissen', 'markt': 'crew'}.get(key, key)
     links = ''.join(f'<a href="{h}"{" aria-current=page" if k == key else (" aria-current=true" if k == top else "")}>{t}</a>' for h, k, t in NAV)
     groups = ''
     for g, items in MENU:
@@ -137,7 +140,7 @@ def foot():
     <div class="foot-grid">
       <div><img src="assets/img/logo.svg" alt="Flight Club Saar" width="170" height="114" style="width:170px;height:auto;margin-bottom:18px"><p class="mute" style="max-width:36ch">Der FPV-Verein im Saarland. Gegründet 2022. Build · Fly · Crash · Repair · Repeat.</p><div class="social">{soc}</div></div>
       <div><p class="foot-h">Fliegen</p><ul><li><a href="hallenfliegen.html">Hallenfliegen</a></li><li><a href="spots.html">Spot-Karte</a></li><li><a href="spots.html#einsenden">Spot einsenden</a></li><li><a href="markt.html">Biete/Suche</a></li></ul></div>
-      <div><p class="foot-h">Lernen</p><ul><li><a href="wissen.html">FPV-Wissen</a></li><li><a href="wissen.html#schaltplan">Schaltplan</a></li><li><a href="bau.html">Bau deine Drohne</a></li><li><a href="werkstatt.html">Betaflight &amp; Löten</a></li><li><a href="hilfe.html">FPV-Doktor</a></li><li><a href="hilfe.html#frage">Frage stellen</a></li><li><a href="simulator.html">FPV-Simulator</a></li><li><a href="filmen.html#ratgeber">Film-Ratgeber</a></li></ul></div>
+      <div><p class="foot-h">Lernen</p><ul><li><a href="wissen.html">FPV-Wissen</a></li><li><a href="regeln.html">Führerschein &amp; Regeln</a></li><li><a href="wissen.html#schaltplan">Schaltplan</a></li><li><a href="bau.html">Bau deine Drohne</a></li><li><a href="werkstatt.html">Betaflight &amp; Löten</a></li><li><a href="hilfe.html">FPV-Doktor</a></li><li><a href="hilfe.html#frage">Frage stellen</a></li><li><a href="simulator.html">FPV-Simulator</a></li><li><a href="filmen.html#ratgeber">Film-Ratgeber</a></li></ul></div>
       <div><p class="foot-h">Verein</p><ul><li><button type="button" class="foot-btn" data-kontakt>Kontakt aufnehmen</button></li><li><a href="mitglied.html">Mitglied werden</a></li><li><a href="crew.html">Crew-Bereich</a></li><li><a href="studio.html">Clip-Studio</a></li><li><a href="termin.html">Hallenabend-Planer</a></li><li><a href="mailto:info@flightclub-saar.de">info@flightclub-saar.de</a></li><li><a href="docs/Satzung_Flight_Club_Saar.pdf" target="_blank" rel="noopener">Satzung (PDF)</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li><li><a href="index.html?film">Eröffnungsfilm ansehen</a></li><li><a href="index.html?intro">Intro nochmal ansehen</a></li></ul></div>
     </div>
     <div class="foot-big" aria-hidden="true">Brille an</div>

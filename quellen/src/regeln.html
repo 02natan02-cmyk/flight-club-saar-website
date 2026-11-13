@@ -1,0 +1,352 @@
+<section class="pagehead rg-head">
+  <video class="bgvid" data-auto muted loop playsinline preload="metadata" poster="media/natur.webp" data-src="media/natur.mp4"></video>
+  <div class="scanlines"></div><div class="osd-frame"><i></i></div>
+  <div class="osd rg-osd-tl"><span class="dot blink" style="color:var(--red)"></span> <span data-armstate>ARMING DISABLED</span></div>
+  <div class="osd rg-osd-tr"><b data-armcount>0</b>/5 CHECKS</div>
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">Start</a> / <a href="wissen.html">FPV lernen</a> / Führerschein &amp; Regeln</p>
+    <h1 class="h1" data-split>Führerschein &amp; Regeln</h1>
+    <p class="lede">Drohnenführerschein A1/A3 und A2, Registrierung mit e-ID, Versicherung über DMFV, DMO oder privat, FPV mit Brille und wo du fliegen darfst. Ultra einfach erklärt, mit allen offiziellen Links.</p>
+    <div class="btns">
+      <a class="btn amber solid" href="#was-brauche-ich"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4l2.5 2.5"/></svg>Was brauche ich?</a>
+      <a class="btn" href="#checkliste">Pre-Arm-Check</a>
+    </div>
+  </div>
+</section>
+
+<!-- Leit-Idee: wie in Betaflight. Solange ein Arming-Flag offen ist, bleibt der Kopter gesperrt. Jede Station auf der Seite löscht ein Flag. -->
+<div class="rg-arm" id="rg-arm" aria-label="Pre-Arm-Check: deine fünf Stationen">
+  <div class="wrap rg-arm-in">
+    <span class="rg-arm-state" data-armstate>ARMING DISABLED</span>
+    <ol class="rg-flags">
+      <li><a href="#versicherung" data-flag="versicherung"><i></i>NO INSURANCE</a></li>
+      <li><a href="#registrierung" data-flag="eid"><i></i>NO E-ID</a></li>
+      <li><a href="#fuehrerschein" data-flag="schein"><i></i>NO LICENSE</a></li>
+      <li><a href="#fpv" data-flag="spotter"><i></i>NO SPOTTER</a></li>
+      <li><a href="#wo" data-flag="dipul"><i></i>ZONE UNCHECKED</a></li>
+    </ol>
+  </div>
+</div>
+
+<!-- 1 · Was brauche ich? -->
+<section class="sec rg-sec" id="was-brauche-ich" data-toc="Was brauche ich?" aria-labelledby="wbi-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Station 0 · In 20 Sekunden</p>
+      <h2 class="h2" id="wbi-h">Was brauchst du?</h2>
+      <p class="lede">Tipp deinen Kopter an oder stell ihn selbst ein. Rechts steht sofort, was du für ihn brauchst.</p>
+    </div>
+    <div class="rg-wiz panel" data-reveal>
+      <div class="rg-wiz-q">
+        <p class="rg-wiz-l">Schnellwahl</p>
+        <div class="rg-presets" role="group" aria-label="Schnellwahl">
+          <button type="button" class="rg-chip" data-preset="whoop">Tiny Whoop · 30 g</button>
+          <button type="button" class="rg-chip" data-preset="fuenf">5 Zoll Freestyle · 650 g</button>
+          <button type="button" class="rg-chip" data-preset="cine">Cinewhoop mit Action-Cam · 450 g</button>
+          <button type="button" class="rg-chip" data-preset="lr">Long Range 7 Zoll · 1,1 kg</button>
+        </div>
+        <fieldset class="rg-f"><legend>Startgewicht mit Akku</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="g" value="u250"><span>unter 250 g</span></label>
+            <label><input type="radio" name="g" value="u2k" checked><span>250 g bis 2 kg</span></label>
+            <label><input type="radio" name="g" value="o2k"><span>über 2 kg</span></label>
+          </div></fieldset>
+        <fieldset class="rg-f"><legend>Kamera an Bord?</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="k" value="ja" checked><span>Ja</span></label>
+            <label><input type="radio" name="k" value="nein"><span>Nein</span></label>
+          </div></fieldset>
+        <fieldset class="rg-f"><legend>Fliegst du mit Videobrille?</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="b" value="ja" checked><span>Ja</span></label>
+            <label><input type="radio" name="b" value="nein"><span>Nein, auf Sicht</span></label>
+          </div></fieldset>
+        <fieldset class="rg-f"><legend>Mitglied im DMFV oder über die DMO versichert?</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="v" value="nein" checked><span>Nein</span></label>
+            <label><input type="radio" name="v" value="ja"><span>Ja</span></label>
+          </div></fieldset>
+        <fieldset class="rg-f"><legend>Wie alt bist du?</legend>
+          <div class="seg" role="radiogroup">
+            <label><input type="radio" name="a" value="16" checked><span>16 oder älter</span></label>
+            <label><input type="radio" name="a" value="u16"><span>unter 16</span></label>
+          </div></fieldset>
+      </div>
+      <div class="rg-wiz-r" aria-live="polite">
+        <p class="rg-wiz-l">Das brauchst du</p>
+        <ul class="rg-res" id="rg-res"></ul>
+        <p class="rg-sum" id="rg-sum"></p>
+      </div>
+    </div>
+    <p class="rg-hint" id="rg-hint">Probier es aus: Tipp oben auf einen Kopter.</p>
+  </div>
+</section>
+
+<!-- 2 · Versicherung -->
+<section class="sec rg-sec" id="versicherung" data-toc="Versicherung" aria-labelledby="vs-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Station 1 · Pflicht für jede Drohne</p>
+      <h2 class="h2" id="vs-h">Erst versichern, dann fliegen.</h2>
+      <p class="lede">In Deutschland braucht jede Drohne eine Haftpflichtversicherung, egal wie leicht. Das steht im Luftverkehrsgesetz (§ 43 LuftVG). Den Nachweis hast du beim Fliegen dabei, auf dem Handy reicht. Eine normale Privathaftpflicht deckt Drohnen oft nicht oder nur sehr leichte ab. Lies nach, bevor du startest.</p>
+    </div>
+    <div class="rg-cards rg-cards-3">
+      <article class="rg-card" data-reveal>
+        <p class="tag">Verband</p>
+        <h3 class="h3">DMFV</h3>
+        <p>Der Deutsche Modellflieger Verband. Als Mitglied bist du über den Verband haftpflichtversichert und darfst nach dem DMFV-Regelwerk fliegen.</p>
+        <ul class="rg-facts">
+          <li><b>42 €</b> im Jahr für Erwachsene</li>
+          <li><b>12 €</b> im Jahr für Jugendliche</li>
+          <li>Ab 1 kg außerhalb von Modellflugplätzen braucht es einen höheren Tarif (Komfort, Premium oder Premium Gold).</li>
+        </ul>
+        <a class="btn ghost" href="https://www.dmfv.aero/" target="_blank" rel="noopener">dmfv.aero <span class="arr">↗</span></a>
+      </article>
+      <article class="rg-card rg-card-hi" data-reveal>
+        <p class="tag">Günstig für FPV</p>
+        <h3 class="h3">DMO</h3>
+        <p>Die Deutsche Modellsportorganisation versichert Drohnen und Flugmodelle. FPV mit Videobrille ist ausdrücklich mitversichert. Dazu bist du automatisch passives DMFV-Mitglied und darfst das DMFV-Regelwerk nutzen.</p>
+        <ul class="rg-facts">
+          <li>rund <b>40 €</b> im Jahr für Erwachsene</li>
+          <li>rund <b>27 €</b> im Jahr bis 18 Jahre</li>
+          <li>Deckung je nach Tarif bis in den Millionenbereich</li>
+        </ul>
+        <a class="btn ghost" href="https://www.deutsche-modellsport-organisation.de/" target="_blank" rel="noopener">DMO <span class="arr">↗</span></a>
+      </article>
+      <article class="rg-card" data-reveal>
+        <p class="tag">Einzeln</p>
+        <h3 class="h3">Private Drohnen&shy;haftpflicht</h3>
+        <p>Viele Versicherer bieten eigene Drohnentarife an, oft zwischen 30 und 100 € im Jahr. Achte darauf, dass <b>FPV mit Brille</b> und <b>selbstgebaute Kopter</b> ausdrücklich drinstehen. Viele Tarife schließen genau das aus.</p>
+        <ul class="rg-facts">
+          <li>Deckungssumme mindestens wie gesetzlich verlangt, besser mehr</li>
+          <li>Selbstbeteiligung und Ausland prüfen</li>
+        </ul>
+        <a class="btn ghost" href="https://www.dipul.de/homepage/de/" target="_blank" rel="noopener">Regeln bei dipul <span class="arr">↗</span></a>
+      </article>
+    </div>
+    <p class="rg-note">Beiträge laut Beitragsordnung des DMFV (06/2025) und Angaben zur DMO (Stand 2024). Bitte vor dem Abschluss beim Anbieter prüfen.</p>
+    <button type="button" class="rg-done" data-done="versicherung"><span class="rg-done-box" aria-hidden="true"></span>Ich bin versichert</button>
+  </div>
+</section>
+
+<!-- 3 · Registrierung & e-ID -->
+<section class="sec rg-sec" id="registrierung" data-toc="e-ID" aria-labelledby="reg-h">
+  <div class="wrap rg-split">
+    <div>
+      <div class="sec-head">
+        <p class="kicker">Station 2 · Einmal für alle Kopter</p>
+        <h2 class="h2" id="reg-h">Registrieren &amp; e-ID aufkleben.</h2>
+      </div>
+      <p class="lede">Du registrierst dich beim Luftfahrt-Bundesamt als <b>Betreiber</b>. Nicht jeder Kopter einzeln, sondern du als Person. Danach bekommst du deine e-ID, eine Nummer, die auf jeden Kopter gehört.</p>
+      <ul class="rg-facts rg-facts-big">
+        <li><b>Pflicht</b>, sobald der Kopter eine Kamera hat oder 250 g und mehr wiegt. Bei FPV ist also fast immer eine Kamera drin.</li>
+        <li><b>20 €</b> einmalig für Privatpersonen, 50 € für Firmen und Vereine.</li>
+        <li><b>Eine e-ID pro Person</b>, gilt für alle deine Kopter.</li>
+        <li>Die Nummer gut lesbar auf jeden Kopter kleben, auch auf den Whoop.</li>
+      </ul>
+      <div class="btns">
+        <a class="btn solid" href="https://uas-registration.lba-openuav.de/" target="_blank" rel="noopener">Zur Registrierung beim LBA <span class="arr">↗</span></a>
+        <a class="btn ghost" href="https://www.lba.de/DE/Drohnen/UAS_Betreiberregistrierung/UAS_Betreiberregistrierung_node.html" target="_blank" rel="noopener">Infos des LBA <span class="arr">↗</span></a>
+      </div>
+      <button type="button" class="rg-done" data-done="eid"><span class="rg-done-box" aria-hidden="true"></span>Meine e-ID klebt drauf</button>
+    </div>
+    <figure class="rg-eid" data-reveal aria-label="Beispiel: e-ID-Aufkleber auf dem Rahmen eines FPV-Kopters">
+      <div class="rg-eid-frame">
+        <span class="rg-eid-arm a1"></span><span class="rg-eid-arm a2"></span><span class="rg-eid-arm a3"></span><span class="rg-eid-arm a4"></span>
+        <span class="rg-eid-plate"><small>e-ID</small>DEU-RP-XXXXXXXXXXXX</span>
+      </div>
+      <figcaption>So ungefähr sieht deine Nummer aus. Die echte bekommst du nach der Registrierung.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4 · Führerscheine -->
+<section class="sec rg-sec" id="fuehrerschein" data-toc="Führerschein" aria-labelledby="fs-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Station 3 · Der Drohnenführerschein</p>
+      <h2 class="h2" id="fs-h">A1/A3, A2 oder STS?</h2>
+      <p class="lede">Für fast alle FPV-Piloten reicht der <b>EU-Kompetenznachweis A1/A3</b>. Er ist online, in einer Stunde machbar und gilt in der ganzen EU.</p>
+    </div>
+    <div class="rg-tabs" role="tablist" aria-label="Führerscheine">
+      <button type="button" role="tab" id="t-a1" aria-controls="p-a1" aria-selected="true">A1/A3</button>
+      <button type="button" role="tab" id="t-a2" aria-controls="p-a2" aria-selected="false" tabindex="-1">A2</button>
+      <button type="button" role="tab" id="t-sts" aria-controls="p-sts" aria-selected="false" tabindex="-1">STS / Speziell</button>
+      <button type="button" role="tab" id="t-dmfv" aria-controls="p-dmfv" aria-selected="false" tabindex="-1">DMFV-Kenntnisnachweis</button>
+    </div>
+    <div class="rg-panels">
+      <div class="rg-panel" role="tabpanel" id="p-a1" aria-labelledby="t-a1">
+        <div class="rg-split">
+          <div>
+            <h3 class="h3">EU-Kompetenznachweis A1/A3</h3>
+            <p>Der „kleine Drohnenführerschein“. <b>Pflicht ab 250 g</b> Startgewicht. Auch darunter empfiehlt ihn das LBA, weil du dabei die Regeln lernst.</p>
+            <ul class="rg-facts">
+              <li><b>Kosten:</b> Lernen kostenlos, Prüfung und Nachweis 25 €</li>
+              <li><b>Prüfung:</b> online, 40 Fragen im Multiple-Choice</li>
+              <li><b>Gültig:</b> 5 Jahre, danach verlängern</li>
+              <li><b>Mindestalter:</b> 16 Jahre</li>
+              <li>Gilt in allen EU-Ländern</li>
+            </ul>
+          </div>
+          <ol class="rg-steps">
+            <li><b>Konto anlegen</b><span>im Prüfungsportal des LBA, Benutzername ist deine E-Mail-Adresse.</span></li>
+            <li><b>Online lernen</b><span>Texte, Grafiken, Videos, dazu eine Übungsprüfung. Kostenlos.</span></li>
+            <li><b>Prüfung machen</b><span>40 Fragen am Stück, ganz entspannt von zu Hause.</span></li>
+            <li><b>Nachweis runterladen</b><span>als PDF aus deinem Konto, aufs Handy legen. Fertig.</span></li>
+          </ol>
+        </div>
+        <div class="btns">
+          <a class="btn solid amber" href="https://exam.lba-openuav.de/" target="_blank" rel="noopener">A1/A3 jetzt beim LBA machen <span class="arr">↗</span></a>
+          <a class="btn ghost" href="https://www.lba.de/DE/Drohnen/Fernpiloten/Anforderungen_Fernpiloten_node.html" target="_blank" rel="noopener">Anforderungen an Fernpiloten <span class="arr">↗</span></a>
+        </div>
+      </div>
+      <div class="rg-panel" role="tabpanel" id="p-a2" aria-labelledby="t-a2" hidden>
+        <h3 class="h3">EU-Fernpilotenzeugnis A2</h3>
+        <p>Der „große“ Schein der offenen Kategorie. Er erlaubt mit Drohnen der <b>Klasse C2</b> (bis 4 kg) näher an Menschen zu fliegen: 30 m Abstand, mit Langsamflug-Modus 5 m. Für selbstgebaute FPV-Kopter ohne C-Klasse bringt er meistens nichts, die fliegen ab 250 g in A3.</p>
+        <ul class="rg-facts">
+          <li><b>Voraussetzung:</b> A1/A3</li>
+          <li><b>Dazu:</b> praktisches Selbsttraining (du bestätigst es schriftlich) und eine zusätzliche Theorieprüfung bei einer vom LBA benannten Prüfstelle</li>
+          <li><b>Kosten:</b> 30 € beim LBA plus Gebühr der Prüfstelle</li>
+          <li><b>Gültig:</b> 5 Jahre</li>
+        </ul>
+        <div class="btns"><a class="btn ghost" href="https://www.lba.de/DE/Drohnen/Fernpiloten/Anforderungen_Fernpiloten_node.html" target="_blank" rel="noopener">A2 beim LBA <span class="arr">↗</span></a></div>
+      </div>
+      <div class="rg-panel" role="tabpanel" id="p-sts" aria-labelledby="t-sts" hidden>
+        <h3 class="h3">Spezielle Kategorie und STS</h3>
+        <p>Alles, was über die offene Kategorie hinausgeht: außer Sichtweite fliegen, über Menschenansammlungen, schwere Drohnen oder besondere Einsätze. Dafür braucht es eine Betriebsgenehmigung vom LBA oder ein Standardszenario (STS) mit eigenem Fernpilotenzeugnis. Für Vereinsflüge und Freestyle am Spot brauchst du das nicht.</p>
+        <div class="btns"><a class="btn ghost" href="https://www.lba.de/DE/Drohnen/Drohnen_node.html" target="_blank" rel="noopener">Drohnen beim LBA <span class="arr">↗</span></a></div>
+      </div>
+      <div class="rg-panel" role="tabpanel" id="p-dmfv" aria-labelledby="t-dmfv" hidden>
+        <h3 class="h3">Kenntnisnachweis im DMFV</h3>
+        <p>Fliegst du als DMFV-Mitglied (oder über die DMO) nach dem Regelwerk des Verbands, gilt dessen Betriebserlaubnis nach Artikel 16. Einen eigenen Kenntnisnachweis brauchst du dort ab <b>2 kg</b> oder für Flüge über 120 m. Den machst du online beim DMFV. Der EU-Kompetenznachweis wird dafür nicht angerechnet.</p>
+        <div class="btns"><a class="btn ghost" href="https://kenntnisnachweisonline.dmfv.aero/" target="_blank" rel="noopener">DMFV-Kenntnisnachweis <span class="arr">↗</span></a></div>
+      </div>
+    </div>
+    <button type="button" class="rg-done" data-done="schein"><span class="rg-done-box" aria-hidden="true"></span>Meinen Nachweis habe ich</button>
+  </div>
+</section>
+
+<!-- 5 · FPV & Beobachter -->
+<section class="sec rg-sec rg-fpv" id="fpv" data-toc="FPV & Spotter" aria-labelledby="fpv-h">
+  <div class="wrap rg-split">
+    <div class="rg-goggle" data-reveal aria-hidden="true">
+      <div class="rg-gg-view"><span class="rg-gg-osd">REC · 16.8V</span><span class="rg-gg-osd r">ALT <b data-alt>12</b> M</span><span class="rg-gg-x"></span></div>
+      <div class="rg-gg-spot"><span class="rg-gg-eye"></span><span class="rg-gg-line"></span><span class="rg-gg-q">sieht den Kopter</span></div>
+    </div>
+    <div>
+      <div class="sec-head">
+        <p class="kicker">Station 4 · Mit Brille fliegen</p>
+        <h2 class="h2" id="fpv-h">Brille auf? Spotter daneben.</h2>
+      </div>
+      <p class="lede">Mit Videobrille siehst du den Kopter nicht direkt. Das Gesetz verlangt aber, dass ihn jemand im Blick hat. Deshalb steht beim FPV-Fliegen ein <b>Luftraumbeobachter</b> direkt neben dir. Er sieht den Kopter, warnt dich vor Menschen, Hindernissen und anderen Fluggeräten und ist in Rufweite.</p>
+      <div class="rg-two">
+        <div class="rg-mini"><p class="tag">Ohne Verband (EU-Regeln)</p><p>Immer mit Luftraumbeobachter, unter 120 m, der Kopter bleibt in seiner Sichtweite.</p></div>
+        <div class="rg-mini"><p class="tag">DMFV / DMO-Regelwerk</p><p>Bis <b>30 m</b> Höhe gilt FPV dort als Sichtflug, ein Spotter ist dann nicht vorgeschrieben. Darüber wieder mit Spotter.</p></div>
+      </div>
+      <p class="rg-note">Im Verein findest du immer jemanden, der für dich spottet. Frag einfach in der Gruppe oder beim nächsten Treffen.</p>
+      <button type="button" class="rg-done" data-done="spotter"><span class="rg-done-box" aria-hidden="true"></span>Mein Spotter ist dabei</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Wo darf ich fliegen? -->
+<section class="sec rg-sec" id="wo" data-toc="Wo fliegen?" aria-labelledby="wo-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Station 5 · Vor jedem Flug</p>
+      <h2 class="h2" id="wo-h">Wo darf ich fliegen?</h2>
+      <p class="lede">Drei Grundregeln gelten immer. Dazu kommen Verbotszonen, sogenannte geografische Gebiete. Welche davon an deinem Spot liegen, zeigt dir die offizielle Karte <b>dipul</b> von DFS und Bundesverkehrsministerium.</p>
+    </div>
+    <div class="rg-rules" data-reveal>
+      <div class="rg-rule"><b>120 m</b><span>höchstens über Grund</span></div>
+      <div class="rg-rule"><b>0</b><span>Überflüge von Menschenansammlungen</span></div>
+      <div class="rg-rule"><b>150 m</b><span>Abstand zu Wohn-, Gewerbe- und Erholungsgebieten bei Selbstbau ab 250 g (Unterkategorie A3)</span></div>
+    </div>
+    <p class="rg-lbl">Verbotszonen nach § 21h LuftVO · tipp eine an</p>
+    <div class="rg-zones" id="rg-zones">
+      <button type="button" class="rg-zone" data-z="Flugplätze" data-d="1,5 km" data-t="Kein Flug im Umkreis von 1,5 km um Flugplätze. Ausnahme nur mit Zustimmung der Flugleitung oder Luftaufsicht.">✈︎<span>Flugplätze</span></button>
+      <button type="button" class="rg-zone" data-z="Flughäfen" data-d="1 km" data-t="1 km um Flughäfen und entlang der An- und Abflugschneisen jeweils 5 km verlängert. Dort nur in der speziellen Kategorie.">⌖<span>Flughäfen</span></button>
+      <button type="button" class="rg-zone" data-z="Kontrollzonen" data-d="Freigabe" data-t="In Kontrollzonen nur mit Freigabe der Flugverkehrskontrolle. Die Zonen siehst du auf der dipul-Karte.">◎<span>Kontrollzonen</span></button>
+      <button type="button" class="rg-zone" data-z="Wohngrundstücke" data-d="Erlaubnis" data-t="Über Wohngrundstücke nur mit Zustimmung des Eigentümers oder Nutzers. Ausnahme: unter 250 g ohne Kamera und ohne Funk-Aufzeichnung.">⌂<span>Wohngrundstücke</span></button>
+      <button type="button" class="rg-zone" data-z="Autobahn, Bahn, Wasserstraße" data-d="100 m" data-t="Seitlich 100 m Abstand zu Bundesfernstraßen, Bundeswasserstraßen und Bahnanlagen. Näher nur, wenn du immer tiefer fliegst als dein Abstand ist (mindestens 10 m Abstand) oder mit Zustimmung. Überqueren nur in der speziellen Kategorie.">⇋<span>Autobahn, Bahn, Wasserstraße</span></button>
+      <button type="button" class="rg-zone" data-z="Naturschutz" data-d="Verbot" data-t="Über Naturschutzgebieten und Nationalparks ist Freizeit- und Sportflug nicht erlaubt, außer die Naturschutzbehörde stimmt zu.">❦<span>Naturschutzgebiete</span></button>
+      <button type="button" class="rg-zone" data-z="Industrie, Energie, Militär" data-d="100 m" data-t="100 m Abstand zu Industrieanlagen, Kraftwerken und Umspannwerken, Gefängnissen und militärischen Anlagen. Näher nur mit Zustimmung des Betreibers.">⚡<span>Industrie, Energie, Militär</span></button>
+      <button type="button" class="rg-zone" data-z="Behörden, Polizei" data-d="100 m" data-t="100 m Abstand zu Behörden, Botschaften, Polizei und anderen Sicherheitsbehörden, außer mit ihrer Zustimmung.">⚑<span>Behörden, Polizei</span></button>
+      <button type="button" class="rg-zone" data-z="Krankenhäuser" data-d="100 m" data-t="100 m Abstand zu Krankenhäusern, außer der Betreiber stimmt zu. Rettungshubschrauber!">✚<span>Krankenhäuser</span></button>
+      <button type="button" class="rg-zone" data-z="Freibäder, Badestrände" data-d="Badezeit" data-t="Über Freibädern und Badestränden nur außerhalb der Öffnungs- und Badezeiten.">≈<span>Freibäder, Badestrände</span></button>
+      <button type="button" class="rg-zone" data-z="Unfall- und Einsatzorte" data-d="100 m" data-t="100 m Abstand zu Unfällen und Einsätzen von Polizei, Feuerwehr und Rettungsdienst, außer der Einsatzleiter stimmt zu.">!<span>Unfall- und Einsatzorte</span></button>
+    </div>
+    <div class="rg-zone-out panel" id="rg-zone-out" aria-live="polite"><b class="rg-zo-d">100 m</b><div><p class="rg-zo-t">Tipp eine Zone an.</p><p class="rg-zo-x mute">Dann siehst du hier, was dort gilt.</p></div></div>
+    <div class="btns rg-map-btns">
+      <a class="btn solid amber" href="https://maptool-dipul.dfs.de/" target="_blank" rel="noopener">dipul-Karte öffnen <span class="arr">↗</span></a>
+      <a class="btn ghost" href="spots.html">Unsere Spots</a>
+    </div>
+    <p class="rg-note">In einer geschlossenen Halle bist du nicht im Luftraum, dort greifen die EU-Drohnenregeln nicht. Versichert sein musst du trotzdem, und beim Hallenfliegen gelten die Hallenregeln des Vereins.</p>
+    <button type="button" class="rg-done" data-done="dipul"><span class="rg-done-box" aria-hidden="true"></span>Spot auf der dipul-Karte geprüft</button>
+  </div>
+</section>
+
+<!-- 7 · Pre-Arm-Check -->
+<section class="sec rg-sec" id="checkliste" data-toc="Pre-Arm-Check" aria-labelledby="ck-h">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="kicker">Vor jedem Flug</p>
+      <h2 class="h2" id="ck-h">Pre-Arm-Check</h2>
+      <p class="lede">Hak alles ab. Erst wenn alles grün ist, ist dein Kopter scharf.</p>
+    </div>
+    <div class="rg-check panel" data-reveal>
+      <div class="rg-arm-big" id="rg-arm-big"><span class="rg-ab-led"></span><span data-armstate>ARMING DISABLED</span></div>
+      <ul class="rg-cl" id="rg-cl">
+        <li><label><input type="checkbox" data-c="versicherung"><span>Versicherungsnachweis dabei (Handy reicht)</span></label></li>
+        <li><label><input type="checkbox" data-c="eid"><span>e-ID klebt gut lesbar auf dem Kopter</span></label></li>
+        <li><label><input type="checkbox" data-c="schein"><span>Kompetenznachweis A1/A3 auf dem Handy (ab 250 g)</span></label></li>
+        <li><label><input type="checkbox" data-c="spotter"><span>Spotter steht neben mir</span></label></li>
+        <li><label><input type="checkbox" data-c="dipul"><span>dipul-Karte geprüft, keine Verbotszone</span></label></li>
+        <li><label><input type="checkbox" data-c="x1"><span>Keine Unbeteiligten in der Flugzone, Eigentümer hat zugestimmt</span></label></li>
+        <li><label><input type="checkbox" data-c="x2"><span>Wind und Wetter passen, Akkus voll, Failsafe getestet</span></label></li>
+      </ul>
+      <button type="button" class="btn ghost rg-reset" id="rg-reset">Neu starten</button>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · Fragen -->
+<section class="sec rg-sec" id="fragen" data-toc="Fragen" aria-labelledby="fq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Kurz gefragt</p>
+      <h2 class="h2" id="fq-h">Häufige Fragen</h2>
+    </div>
+    <div class="rg-faq">
+      <details><summary>Brauche ich für einen Tiny Whoop einen Führerschein?</summary><p>Unter 250 g brauchst du keinen Kompetenznachweis. Weil ein Whoop eine Kamera hat, musst du dich aber als Betreiber registrieren und die e-ID aufkleben. Versichert sein musst du immer.</p></details>
+      <details><summary>Was kostet das alles zusammen?</summary><p>Grob im ersten Jahr: e-ID 20 €, A1/A3 25 €, Versicherung über die DMO rund 40 €. Also etwa 85 €. Danach jedes Jahr nur noch die Versicherung, der Kompetenznachweis gilt 5 Jahre.</p></details>
+      <details><summary>Ich bin unter 16. Darf ich fliegen?</summary><p>Ja, aber nur mit kleinen Kopteren unter 250 g oder unter direkter Aufsicht eines Erwachsenen, der selbst den passenden Nachweis hat. Im Verein fliegst du sowieso nie allein.</p></details>
+      <details><summary>Gilt der A1/A3 auch im Urlaub?</summary><p>Ja, in allen EU-Ländern sowie in Norwegen, Island, Liechtenstein und der Schweiz. Die Verbotszonen sind aber in jedem Land anders, schau vor Ort in die Karte des Landes.</p></details>
+      <details><summary>Darf ich über Straßen fliegen?</summary><p>Zu Autobahnen, Bundesstraßen, Bahn und Wasserstraßen hältst du 100 m Abstand. Näher nur, wenn du immer tiefer fliegst als dein seitlicher Abstand ist. Überqueren ist in der offenen Kategorie nicht erlaubt.</p></details>
+      <details><summary>Hilft mir der Verein dabei?</summary><p>Klar. Beim Treffen findest du Spotter, Hilfe beim Aufkleben der e-ID und Leute, die die Prüfung schon gemacht haben. Fragen stellst du in der <a href="hilfe.html">Technik-Hilfe</a> oder direkt über <button type="button" class="linkbtn" data-kontakt>Kontakt</button>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Alle Links -->
+<section class="sec rg-sec" id="links" data-toc="Alle Links" aria-labelledby="ln-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Zum Merken</p>
+      <h2 class="h2" id="ln-h">Alle offiziellen Links</h2>
+    </div>
+    <ul class="rg-links">
+      <li><a href="https://exam.lba-openuav.de/" target="_blank" rel="noopener"><b>A1/A3 online machen</b><span>Prüfungsportal des Luftfahrt-Bundesamts</span></a></li>
+      <li><a href="https://uas-registration.lba-openuav.de/" target="_blank" rel="noopener"><b>Als Betreiber registrieren, e-ID</b><span>Registrierungsportal des LBA</span></a></li>
+      <li><a href="https://www.lba.de/DE/Drohnen/Fernpiloten/Anforderungen_Fernpiloten_node.html" target="_blank" rel="noopener"><b>Anforderungen an Fernpiloten</b><span>A1/A3, A2, STS beim LBA</span></a></li>
+      <li><a href="https://www.lba.de/DE/Drohnen/Drohnen_node.html" target="_blank" rel="noopener"><b>Alles zu Drohnen beim LBA</b><span>Luftfahrt-Bundesamt</span></a></li>
+      <li><a href="https://maptool-dipul.dfs.de/" target="_blank" rel="noopener"><b>dipul-Karte</b><span>Verbotszonen in Deutschland, DFS und Bundesverkehrsministerium</span></a></li>
+      <li><a href="https://www.dipul.de/homepage/de/" target="_blank" rel="noopener"><b>dipul</b><span>Digitale Plattform Unbemannte Luftfahrt</span></a></li>
+      <li><a href="https://www.dmfv.aero/" target="_blank" rel="noopener"><b>DMFV</b><span>Deutscher Modellflieger Verband</span></a></li>
+      <li><a href="https://kenntnisnachweisonline.dmfv.aero/" target="_blank" rel="noopener"><b>DMFV-Kenntnisnachweis</b><span>online beim DMFV</span></a></li>
+      <li><a href="https://www.deutsche-modellsport-organisation.de/" target="_blank" rel="noopener"><b>DMO</b><span>Deutsche Modellsportorganisation, Drohnenversicherung</span></a></li>
+      <li><a href="https://www.daec.de/" target="_blank" rel="noopener"><b>DAeC</b><span>Deutscher Aero Club, Dachverband im Luftsport</span></a></li>
+    </ul>
+    <p class="rg-legal">Stand 13.11.2026, ohne Gewähr, keine Rechtsberatung. Verbindlich sind die Angaben des <a href="https://www.lba.de/DE/Drohnen/Drohnen_node.html" target="_blank" rel="noopener">Luftfahrt-Bundesamts</a>, die Luftverkehrs-Ordnung (§ 21h LuftVO) und die Regeln deines Verbands. Preise der Versicherungen können sich ändern.</p>
+  </div>
+</section>
