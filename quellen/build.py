@@ -102,6 +102,7 @@ def head(file, title, desc):
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fcs.css?v={ver('assets/css/fcs.css')}">
+<script data-goatcounter="https://flightclub-saar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ''' + (LDJSON if file == 'index.html' else crumbs(file, title, url))
 
 def crumbs(file, title, url):
