@@ -63,7 +63,7 @@
     }
     if (b) out.push(item(true, v ? 'Spotter ab 30 m Höhe' : 'Luftraumbeobachter (Spotter)', v ? 'Nach DMFV-Regelwerk bis 30 m auch ohne. Darüber steht jemand neben dir, der den Kopter sieht.' : 'Mit Brille immer jemand neben dir, der den Kopter direkt sieht. <a href="#fpv">Warum</a>'));
     else out.push(item(false, 'Kein Spotter nötig', 'Auf Sicht geflogen behältst du den Kopter selbst im Blick.'));
-    out.push(item(true, g === 'u250' ? 'Regeln wie Unterkategorie A1' : 'Regeln wie Unterkategorie A3', g === 'u250' ? 'Nicht über Menschenansammlungen, unter 120 m, dipul-Karte prüfen.' : 'Weit weg von Menschen: 150 m Abstand zu Wohn-, Gewerbe- und Erholungsgebieten, unter 120 m, dipul-Karte prüfen. <a href="#wo">Mehr</a>'));
+    out.push(item(true, g === 'u250' ? 'Regeln wie Unterkategorie A1' : 'Regeln wie Unterkategorie A3', g === 'u250' ? 'Nicht über Menschenansammlungen, unter 120 m, dipul-Karte prüfen. Selbstbau nur, wenn er unter 19 m/s (68 km/h) bleibt, sonst A3.' : 'Weit weg von Menschen: 150 m Abstand zu Wohn-, Gewerbe- und Erholungsgebieten, unter 120 m, dipul-Karte prüfen. <a href="#wo">Mehr</a>'));
     if (jung) out.push(item(true, 'Unter 16 Jahren', g === 'u250' ? 'Mit Koptern unter 250 g geht es. Bei allem anderen nur unter direkter Aufsicht eines Erwachsenen mit Nachweis.' : 'Ab 250 g fliegst du nur unter direkter Aufsicht eines Erwachsenen mit passendem Nachweis.'));
     $('#rg-res').innerHTML = out.join('');
     $('#rg-sum').textContent = kosten ? `Im ersten Jahr grob ${kosten} € für alles zusammen.` : 'Kosten: nur deine Verbandsmitgliedschaft.';
