@@ -207,8 +207,16 @@
   const SAMSUNG = /SamsungBrowser/i.test(navigator.userAgent);
   // HDR oder 10 Bit: der Browser würde beim Rechnen Farben verfälschen oder nur eine leere Fläche liefern → Render-Station
   const needsConv = i => !!(i && i.ok && (i.hdr || i.bits > 8 || i.transfer === 'pq' || i.transfer === 'hlg' || i.primaries === 'bt2020'));
+  /* Die Beispielclips (bis 10 MB) laden erst nach dem ersten Tipp ins Studio, bis dahin steht das Vorschaubild */
+  let demoFrei = null;
+  const demoTipp = () => demoFrei || (demoFrei = new Promise(ok => {
+    const evs = ['pointerdown', 'keydown'];
+    const f = e => { if (!e.isTrusted || !e.target.closest || !e.target.closest('#studio, #demo-auto')) return; evs.forEach(n => document.removeEventListener(n, f, true)); stage.style.background = ''; ok(); };
+    evs.forEach(n => document.addEventListener(n, f, true));
+  }));
   async function loadClip(c) {
     c.state = 'laden'; renderClips();
+    if (c.demo) { if (c === S.clips[0]) stage.style.background = `#000 url("${c.poster}") center / cover`; await demoTipp(); if (!S.clips.includes(c)) return; }
     const el = c.el = mkVideo('', c.poster);
     el.addEventListener('error', () => { if (c.state === 'laden') c._elErr = true; });
     const pMeta = once(el, 'loadedmetadata', 20000).then(() => true, () => false);

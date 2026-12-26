@@ -121,7 +121,7 @@ def nav(key):
         groups += f'<div class="mg"><p class="mg-h">{g}</p><div class="mg-t">{tiles}</div></div>'
     return f'''<a class="sr" href="#inhalt">Zum Inhalt springen</a>
 <header class="nav">
-  <a class="brand" href="index.html"><span class="sr">Startseite: </span><img src="assets/img/logo-mark.svg" alt="" width="44" height="44"><span>Flight Club<small>Saar e. V.</small></span></a>
+  <a class="brand" href="index.html"><span class="sr">Startseite: </span><img src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="44" height="44"><span>Flight Club<small>Saar e. V.</small></span></a>
   <nav class="nav-links" aria-label="Hauptmenü">{links}</nav>
   <button class="nav-login" type="button" data-login aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path class="sh" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="nl-t">Login</span></button>
   <button class="nav-kontakt" type="button" data-kontakt aria-haspopup="dialog" aria-label="Kontakt aufnehmen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="nk-t">Kontakt</span></button>
@@ -149,6 +149,26 @@ def foot():
   </div>
 </footer>
 '''
+
+# Verweise am Ende jeder Seite: welche Seiten dazu passen (Linktext sagt, was dort steht; für Besucher und Suchmaschinen)
+WEITER = {
+  'index.html': ['hallenfliegen', 'mitglied', 'spots', 'regeln'], 'hallenfliegen.html': ['termin', 'mitglied', 'bau'], 'termin.html': ['hallenfliegen', 'wissen', 'hilfe'],
+  'spots.html': ['regeln', 'hallenfliegen', 'filmen'], 'wissen.html': ['bau', 'simulator', 'regeln'], 'regeln.html': ['spots', 'wissen', 'mitglied'],
+  'werkstatt.html': ['bau', 'hilfe', 'simulator'], 'hilfe.html': ['werkstatt', 'wissen', 'hallenfliegen'], 'mitglied.html': ['hallenfliegen', 'crew', 'studio'],
+  'bau.html': ['werkstatt', 'simulator', 'wissen'], 'studio.html': ['filmen', 'mitglied', 'crew'], 'filmen.html': ['studio', 'spots', 'regeln'],
+  'simulator.html': ['wissen', 'hallenfliegen', 'bau'], 'crew.html': ['markt', 'mitglied', 'hallenfliegen'], 'markt.html': ['bau', 'crew', 'werkstatt'],
+  'impressum.html': ['mitglied', 'datenschutz'], 'datenschutz.html': ['mitglied', 'impressum'],
+}
+LINKTEXT = {
+  'hallenfliegen': 'Hallenfliegen mit Tiny Whoops im Saarland', 'termin': 'Hallenabend planen', 'mitglied': 'Mitglied im FPV-Verein werden', 'spots': 'FPV-Spots im Saarland auf der Karte',
+  'regeln': 'Drohnenführerschein und Regeln', 'wissen': 'FPV einfach erklärt', 'bau': 'Deine erste FPV-Drohne bauen', 'werkstatt': 'Betaflight einstellen und löten',
+  'hilfe': 'Technik-Hilfe vom FPV-Doktor', 'simulator': 'FPV-Simulator im Browser fliegen', 'filmen': 'FPV-Videos filmen und stabilisieren', 'studio': 'Clip-Studio für deine Videos',
+  'crew': 'Die Piloten des Vereins', 'markt': 'Drohnenteile suchen und bieten', 'impressum': 'Impressum', 'datenschutz': 'Datenschutz',
+}
+
+def weiter(file):
+    links = ''.join(f'<li><a href="{s}.html">{LINKTEXT[s]} <span aria-hidden="true">→</span></a></li>' for s in WEITER.get(file, []))
+    return f'<nav class="weiter wrap" aria-label="Passt dazu"><p>Passt dazu</p><ul>{links}</ul></nav>\n' if links else ''
 
 def scripts(extra, file):
     tags = [f'<script src="assets/js/data.js?v={ver("assets/js/data.js")}"></script>']
@@ -179,10 +199,10 @@ def build():
         src = SRC / file
         if not src.exists():
             print('fehlt:', src); continue
-        body = src.read_text()
+        body = src.read_text(encoding="utf-8")
         body = re.sub(r'%%V:([^%]+)%%', lambda m: ver(m.group(1)), body)
-        html = head(file, title, desc) + page_css(extra) + '\n</head>\n<body>\n' + nav(key) + f'<main id="inhalt">\n{body}\n</main>\n' + foot() + scripts(extra, file) + '\n</body>\n</html>\n'
-        (OUT / file).write_text(html)
+        html = head(file, title, desc) + page_css(extra) + '\n</head>\n<body>\n' + nav(key) + f'<main id="inhalt">\n{body}\n{weiter(file)}</main>\n' + foot() + scripts(extra, file) + '\n</body>\n</html>\n'
+        (OUT / file).write_text(html, encoding="utf-8", newline="\n")
         print('gebaut:', file, len(html))
     build_404()
     build_sitemap()
@@ -196,7 +216,7 @@ def lastmod(file):
 
 def build_sitemap():
     rows = ''.join(f'  <url><loc>{BASE_URL}{"" if f == "index.html" else f}</loc><lastmod>{lastmod(f)}</lastmod></url>\n' for f, *_ in PAGES)
-    (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + '</urlset>\n')
+    (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + '</urlset>\n', encoding="utf-8", newline="\n")
     print('gebaut: sitemap.xml', len(PAGES), 'Seiten')
 
 def build_404():
@@ -206,8 +226,8 @@ def build_404():
     h = re.sub(r'<link rel="canonical"[^>]*>\n', '', h)
     h = re.sub(r'<script type="application/ld\+json">.*?</script>\n', '', h, flags=re.S)
     h = h.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="/">\n<meta name="robots" content="noindex">', 1)
-    html = h + '\n</head>\n<body>\n' + nav('') + f'<main id="inhalt">\n{src.read_text()}\n</main>\n' + foot() + scripts([], '404.html') + '\n</body>\n</html>\n'
-    (OUT / '404.html').write_text(html)
+    html = h + '\n</head>\n<body>\n' + nav('') + f'<main id="inhalt">\n{src.read_text(encoding="utf-8")}\n</main>\n' + foot() + scripts([], '404.html') + '\n</body>\n</html>\n'
+    (OUT / '404.html').write_text(html, encoding="utf-8", newline="\n")
     print('gebaut: 404.html', len(html))
 
 if __name__ == '__main__':

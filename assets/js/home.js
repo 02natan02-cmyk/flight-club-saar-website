@@ -150,7 +150,7 @@
       const back = `<strong class="mc-bn">${name}</strong>${alias ? `<em class="mc-ba">${alias}</em>` : ''}` + ([c.seit ? `<span>FPV seit <b>${c.seit}</b></span>` : '', c.stil ? `<span>Stil <b>${c.stil}</b></span>` : '', c.ort ? `<span>Aus <b>${c.ort}</b></span>` : ''].filter(Boolean).join('') || '<span>Mitglied im Flight Club Saar</span>') + `<span class="mc-br">${c.r || 'Mitglied'} · Crew 2026</span>`;
       return `<div class="mcard${c.v ? ' v' : ''}" tabindex="0" role="button" title="Antippen dreht die Karte um">
         <div class="mc-top"><img src="assets/img/logo-mark.svg" alt="" width="44" height="44"><span>Mitgliedskarte 2026<br><b>${c.nr ? 'Nr. ' + c.nr : '2026'}</b></span></div>
-        ${c.img ? `<img class="mc-ph" src="${c.img}" alt="" loading="lazy" width="400" height="400">` : ''}<div class="mc-name">${name}</div><div class="mc-alias">${alias || ''}</div>
+        ${c.img ? `<img class="mc-ph" src="${c.img}" alt="Foto von ${name}" loading="lazy" width="400" height="400">` : ''}<div class="mc-name">${name}</div><div class="mc-alias">${alias || ''}</div>
         <div class="mc-bot"><span>Flight Club Saar e. V.</span><span class="mc-role">${c.r || 'Mitglied'}</span></div>
         <div class="mc-back">${back}</div><i class="mc-shine"></i></div>`;
     }).join('') + (rest > 0 ? `<div class="mcard more" tabindex="0" role="button" title="Antippen dreht die Karte um"><div class="mc-top"><img src="assets/img/logo-mark.svg" alt="" width="44" height="44"><span>Mitgliedskarte<br><b>2026</b></span></div><div class="mc-name">+${rest}</div><div class="mc-alias">weitere Piloten</div><div class="mc-bot"><span>Flight Club Saar e. V.</span><span class="mc-role">Crew 2026</span></div><div class="mc-back"><span>Dabei, bezahlt, <b>ohne Namen</b> auf der Website</span></div><i class="mc-shine"></i></div>` : '') + `<a class="mcard free" href="mitglied.html"><b>+ Du?</b><span>Dein Platz ist frei</span></a>`;
@@ -182,7 +182,7 @@
     const cols = [['#1F497D', '#071225'], ['#2a1f5c', '#070b1c'], ['#0f4b5c', '#04121a'], ['#5c3a12', '#120a04']];
     const fmt = d => d ? d.split('-').reverse().join('.') : '';
     tr.innerHTML = D.reels.map((r, i) => `<div class="reel${r.cov !== 0 ? ' has-cov' : ''}" data-twoclick="iframe" data-src="https://www.instagram.com/reel/${r.id}/embed/" data-title="Instagram-Reel Flight Club Saar: ${r.t || i + 1}" style="--c1:${cols[i % 4][0]};--c2:${cols[i % 4][1]}">
-      <div class="reel-in">${r.cov !== 0 ? `<img class="reel-cov" src="media/reels/${r.id}.webp" alt="" loading="lazy" width="540" height="960" onerror="this.remove()">` : ''}${r.clip ? `<video class="reel-clip" data-clip="media/reels/${r.id}.mp4" muted loop playsinline preload="none" poster="media/reels/${r.id}.webp" aria-hidden="true"></video>` : ''}
+      <div class="reel-in">${r.cov !== 0 ? `<img class="reel-cov" src="media/reels/${r.id}.webp" alt="Vorschaubild zum Instagram-Reel ${i + 1} des Flight Club Saar" loading="lazy" width="540" height="960" onerror="this.remove()">` : ''}${r.clip ? `<video class="reel-clip" data-clip="media/reels/${r.id}.mp4" muted loop playsinline preload="none" poster="media/reels/${r.id}.webp" aria-hidden="true"></video>` : ''}
         <div class="reel-top"><span class="reel-no">${String(i + 1).padStart(2, '0')}</span><span class="reel-d">${fmt(r.d)}</span></div>
         <div class="reel-c"><b class="reel-v">${r.v.toLocaleString('de-DE')}</b><span class="reel-vl">Aufrufe</span><strong class="reel-t">${r.t || ''}</strong><span class="reel-s">${r.c || ''}</span><button class="btn solid" type="button" data-load>Reel ansehen</button><span class="reel-note">Lädt Inhalte von Instagram</span></div></div></div>`).join('');
     // Stumme Endlos-Clips: laden erst, wenn die Karte sichtbar ist, und pausieren außerhalb
@@ -239,7 +239,7 @@
     }
     const f = $('#go-faces'); if (!f) return;
     const ps = (D.piloten || []).filter(p => p.img).slice(0, 7);
-    f.innerHTML = ps.map((p, i) => `<img src="${p.img}" alt="" loading="lazy" width="48" height="48" style="--i:${i}">`).join('') + `<span>+${Math.max(0, (D.piloten || []).length - ps.length)}</span>`;
+    f.innerHTML = ps.map((p, i) => `<img src="${p.img}" alt="Profilbild eines Piloten" loading="lazy" width="48" height="48" style="--i:${i}">`).join('') + `<span>+${Math.max(0, (D.piloten || []).length - ps.length)}</span>`;
   }
 
   /* ---------- Abschnittsleiste rechts (PC): zeigt, wo man ist, und springt per Klick ---------- */
@@ -672,7 +672,7 @@
     const today = new Date().toISOString().slice(0, 10);
     tr.innerHTML = items.map((c, i) => {
       const [y, m, d] = c.d.split('-'); const now = c.d <= today && (!items[i + 1] || items[i + 1].d > today);
-      return `<li class="ch-it${now ? ' now' : ''}" data-y="${y}"><i class="ch-dot"></i><article class="ch-card">${c.img ? `<span class="ch-img"><img src="${c.img}" alt="" loading="lazy" width="640" height="400"></span>` : ''}<p class="ch-log hud"><span>LOG ${String(i + 1).padStart(2, '0')} · ${d}.${m}.${y}</span><em>${c.d > today ? 'GEPLANT' : now ? 'AKTUELL' : 'T+' + String(Math.round((new Date(c.d) - new Date(items[0].d)) / 864e5)).padStart(4, '0') + ' D'}</em></p><h3>${c.t}</h3><p>${c.u}</p></article></li>`;
+      return `<li class="ch-it${now ? ' now' : ''}" data-y="${y}"><i class="ch-dot"></i><article class="ch-card">${c.img ? `<span class="ch-img"><img src="${c.img}" alt="Bild aus der Vereinschronik" loading="lazy" width="640" height="400"></span>` : ''}<p class="ch-log hud"><span>LOG ${String(i + 1).padStart(2, '0')} · ${d}.${m}.${y}</span><em>${c.d > today ? 'GEPLANT' : now ? 'AKTUELL' : 'T+' + String(Math.round((new Date(c.d) - new Date(items[0].d)) / 864e5)).padStart(4, '0') + ' D'}</em></p><h3>${c.t}</h3><p>${c.u}</p></article></li>`;
     }).join('');
     const its = $$('.ch-it', tr), years = [...new Set(items.map(c => c.d.slice(0, 4)))];
     const yb = $('#ch-years'); yb.innerHTML = years.map(y => `<button type="button" data-y="${y}">${y}</button>`).join('');

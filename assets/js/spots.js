@@ -1188,7 +1188,7 @@
   /* ---------- Spot-Liste ---------- */
   function item(s) {
     const t = typ(s), on = s.id === current;
-    const pic = s.foto ? `<img src="${esc(s.foto)}" alt="" loading="lazy" decoding="async">` : `<span class="sp-ph">${typIcon(s.typ)}</span>`;
+    const pic = s.foto ? `<img src="${esc(s.foto)}" alt="FPV-Spot ${esc(s.n)}" loading="lazy" decoding="async">` : `<span class="sp-ph">${typIcon(s.typ)}</span>`;
     return `<li class="sp-item${on ? ' on' : ''}" data-id="${esc(s.id)}" style="--c:${t.c}">
       <article class="sp-card" aria-labelledby="sp-${esc(s.id)}-n">
         <button class="sp-pic" type="button" data-show="${esc(s.id)}" aria-label="${esc(s.n)} auf der Karte zeigen">${pic}<span class="sp-pin">${IC.pin}</span></button>
@@ -1279,7 +1279,7 @@
     if (!s) { box.innerHTML = ''; return; }
     const t = typ(s);
     box.style.setProperty('--c', t.c);
-    const pic = s.foto ? `<img src="${esc(s.foto)}" alt="" loading="lazy" decoding="async">` : typIcon(s.typ);
+    const pic = s.foto ? `<img src="${esc(s.foto)}" alt="FPV-Spot ${esc(s.n)}" loading="lazy" decoding="async">` : typIcon(s.typ);
     box.innerHTML = `<div class="ms-row"><span class="ms-pic">${pic}</span><div class="ms-t"><p class="sp-typ"><i></i>${esc(t.n)}</p><p class="ms-n">${esc(s.n)}</p><p class="sp-rt ms-rt" data-rt="${esc(s.id)}"${rtBadge(s.id) ? '' : ' hidden'}>${rtBadge(s.id)}</p></div></div><div class="ms-b">${routeBtn(s)}<button class="btn ghost" type="button" data-det="${esc(s.id)}">Details${IC.chev}</button></div><div class="ms-vw" data-vs="${esc(s.id)}">${vdStrip(s)}</div>`;
     wire(box);
     $('[data-det]', box).addEventListener('click', () => { stopImpulse(); touched = true; const li = $(`.sp-item[data-id="${CSS.escape(s.id)}"]`); toggleDet(s.id, true); if (li) go(li, -16); });

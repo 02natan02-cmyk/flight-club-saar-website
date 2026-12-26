@@ -132,7 +132,7 @@
     const k = katOf(ad.kat), th = thumb(ad), n = ad.src === 'api' ? ad.nf : (ad.img || []).length, mine = isMine(ad), ph = ad._ph || {};
     const title = pv ? `<span${ph.titel ? ' class="is-ph"' : ''}>${esc(ad.titel)}</span>` : `<a href="#a-${esc(ad.id)}" data-open="${esc(ad.id)}">${esc(ad.titel)}</a>`;
     return `<article class="mk-card${ad.art === 'suche' ? ' is-suche' : ''}${mine ? ' is-mine' : ''}" data-id="${esc(ad.id)}" style="--acc:${k.c}"><div class="mk-card-in">
-      <div class="mk-media"><span class="mk-noimg">${ico(k.k)}</span>${th ? `<img src="${esc(th)}" alt="" loading="lazy" decoding="async">` : ''}<span class="mk-art">${ad.art === 'suche' ? 'Suche' : 'Biete'}</span>${n > 1 ? `<span class="mk-nimg">${ico('cam')}${n}</span>` : ''}</div>
+      <div class="mk-media"><span class="mk-noimg">${ico(k.k)}</span>${th ? `<img src="${esc(th)}" alt="${esc(ad.titel)}" loading="lazy" decoding="async">` : ''}<span class="mk-art">${ad.art === 'suche' ? 'Suche' : 'Biete'}</span>${n > 1 ? `<span class="mk-nimg">${ico('cam')}${n}</span>` : ''}</div>
       <div class="mk-body">
         <p class="mk-price${ph.preis ? ' is-ph' : ''}">${esc(priceText(ad))}</p>
         <h3 class="mk-title">${title}</h3>

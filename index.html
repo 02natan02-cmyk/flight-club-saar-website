@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fcs.css?v=d6935329">
+<link rel="stylesheet" href="assets/css/fcs.css?v=8080cc9b">
 <script data-goatcounter="https://flightclub-saar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsClub","@id":"https://flightclub-saar.de/#verein","name":"Flight Club Saar e. V.","url":"https://flightclub-saar.de/","logo":"https://flightclub-saar.de/assets/img/logo.png","image":"https://flightclub-saar.de/og.jpg","areaServed":{"@type":"State","name":"Saarland"},"alternateName":"Flight Club Saar","description":"FPV-Drohnenverein im Saarland: Hallenfliegen im Winter, Spots im Frühjahr, Hilfe beim Bauen und Programmieren.","sport":"FPV-Drohnenfliegen","foundingDate":"2022-12-10","email":"info@flightclub-saar.de","address":{"@type":"PostalAddress","streetAddress":"Hedwigstraße 16","postalCode":"66763","addressLocality":"Dillingen","addressRegion":"Saarland","addressCountry":"DE"},"sameAs":["https://www.instagram.com/flightclubsaar/","https://www.tiktok.com/@flightclubsaar","https://www.youtube.com/@flightclubsaar"],"sponsor":{"@type":"Organization","name":"Ayedo Cloud Solutions GmbH","url":"https://ayedo.de/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Flight Club Saar e. V.","url":"https://flightclub-saar.de/","inLanguage":"de","publisher":{"@id":"https://flightclub-saar.de/#verein"}}</script>
@@ -29,7 +29,7 @@
 <body>
 <a class="sr" href="#inhalt">Zum Inhalt springen</a>
 <header class="nav">
-  <a class="brand" href="index.html"><span class="sr">Startseite: </span><img src="assets/img/logo-mark.svg" alt="" width="44" height="44"><span>Flight Club<small>Saar e. V.</small></span></a>
+  <a class="brand" href="index.html"><span class="sr">Startseite: </span><img src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="44" height="44"><span>Flight Club<small>Saar e. V.</small></span></a>
   <nav class="nav-links" aria-label="Hauptmenü"><a href="hallenfliegen.html">Hallenfliegen</a><a href="spots.html">Spots</a><a href="simulator.html">Simulator</a><a href="wissen.html">FPV lernen</a><a href="studio.html">Clip-Studio</a><a href="crew.html">Crew</a></nav>
   <button class="nav-login" type="button" data-login aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path class="sh" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="nl-t">Login</span></button>
   <button class="nav-kontakt" type="button" data-kontakt aria-haspopup="dialog" aria-label="Kontakt aufnehmen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="nk-t">Kontakt</span></button>
@@ -54,7 +54,7 @@
 
 <!-- 1 · HERO -->
 <section class="hero" id="start" aria-label="Flight Club Saar" data-nav="Start">
-  <video class="bgvid hero-vid" data-auto muted loop playsinline preload="auto" poster="media/hero.webp" data-src-d="media/hero.mp4" data-src-m="media/hero-s.mp4"></video>
+  <video class="bgvid hero-vid" data-auto data-tap muted loop playsinline preload="none" poster="media/hero.webp" data-src-d="media/hero.mp4" data-src-m="media/hero-s.mp4"></video>
   <div class="hero-shade"></div>
   <div class="osd-frame"><i></i></div>
   <div class="osd o-tl"><span class="blink" style="color:var(--red)">●</span> REC · FLIGHT CLUB SAAR</div>
@@ -83,7 +83,7 @@
     </div>
     <div class="go-grid" id="go-grid">
       <a class="go-t go-halle" href="hallenfliegen.html" data-reveal>
-        <span class="go-m"><img src="media/halle/h2.webp" alt="" loading="lazy" width="800" height="450"><i class="go-gates" aria-hidden="true"><b></b><b></b><b></b></i></span>
+        <span class="go-m"><img src="media/halle/h2.webp" alt="Hallenfliegen im Dunkeln mit leuchtenden Ringen als Parcours" loading="lazy" width="800" height="450"><i class="go-gates" aria-hidden="true"><b></b><b></b><b></b></i></span>
         <span class="go-tag amber"><span class="dot"></span>Nächster Termin: <span data-next>für Mitglieder</span></span>
         <b class="go-h">Mitfliegen in der Halle</b>
         <span class="go-p">Tiny Whoops, Gates, Licht aus. Anfänger willkommen, Ort für Mitglieder.</span>
@@ -94,11 +94,11 @@
         <b class="go-h">Spots draußen</b><span class="go-p">Karte mit Route und den Regeln.</span><span class="go-go">Zur Karte <span class="arr">→</span></span>
       </a>
       <a class="go-t go-member" href="mitglied.html" data-reveal>
-        <span class="go-m go-card" aria-hidden="true"><span class="gc"><img src="assets/img/logo-mark.svg" alt="" width="34" height="34"><em>Mitgliedskarte 2026</em><strong>Dein Name</strong></span></span>
+        <span class="go-m go-card" aria-hidden="true"><span class="gc"><img src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="34" height="34"><em>Mitgliedskarte 2026</em><strong>Dein Name</strong></span></span>
         <b class="go-h">Mitglied werden</b><span class="go-p">Kosten, Vorteile und Antrag in ein paar Minuten.</span><span class="go-go">Zum Antrag <span class="arr">→</span></span>
       </a>
       <a class="go-t go-wissen" href="wissen.html" data-reveal>
-        <span class="go-m"><img src="media/hg_whoops_v1.webp" alt="" loading="lazy" width="800" height="450"></span>
+        <span class="go-m"><img src="media/hg_whoops_v1.webp" alt="Vier Tiny Whoops mit farbig leuchtenden Ringen" loading="lazy" width="800" height="450"></span>
         <b class="go-h">FPV lernen</b><span class="go-p">Drohne in 3D, Schaltplan, dein erster Flug.</span><span class="go-go">Lernen <span class="arr">→</span></span>
       </a>
       <a class="go-t go-hilfe" href="hilfe.html" data-reveal>
@@ -106,7 +106,7 @@
         <b class="go-h">Technik-Hilfe</b><span class="go-p">Kopter armt nicht? Der FPV-Doktor hilft.</span><span class="go-go">Fehler finden <span class="arr">→</span></span>
       </a>
       <a class="go-t go-studio" href="studio.html" data-reveal>
-        <span class="go-m"><video data-auto muted loop playsinline preload="none" poster="media/kanal/stayfly.webp" data-src="media/kanal/stayfly.mp4"></video><img class="go-stk" src="assets/img/logo-mark.svg" alt="" width="54" height="54"><img class="go-stk2" src="assets/img/partner/fpv-alien.webp" alt="" width="60" height="84"></span>
+        <span class="go-m"><video data-auto muted loop playsinline preload="none" poster="media/kanal/stayfly.webp" data-src="media/kanal/stayfly.mp4"></video><img loading="lazy" class="go-stk" src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="54" height="54"><img loading="lazy" class="go-stk2" src="assets/img/partner/fpv-alien.webp" alt="ayedo-Maskottchen: Alien mit FPV-Brille und Funke" width="60" height="84"></span>
         <b class="go-h">Clip-Studio</b><span class="go-p">Schneiden, Musik, Logo drauf. Für Mitglieder mit Gyroflow.</span><span class="go-go">Video machen <span class="arr">→</span></span>
       </a>
       <a class="go-t go-crew sm" href="crew.html" data-reveal>
@@ -269,7 +269,7 @@
           <div class="fl-pad" id="fl-pad"><i class="fl-axis-v"></i><i class="fl-axis-h"></i><button class="fl-knob" id="fl-knob" type="button" role="slider" aria-label="Gas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button></div>
           <span class="hud">GAS</span>
         </div>
-        <div class="fl-mid"><img src="assets/img/logo-mark.svg" alt="" width="40" height="40"><span class="hud" id="fl-hint">Stick hoch = Gas</span><button class="fl-tiltb" id="fl-tilt" type="button" hidden>Handy neigen zum Lenken</button></div>
+        <div class="fl-mid"><img loading="lazy" src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="40" height="40"><span class="hud" id="fl-hint">Stick hoch = Gas</span><button class="fl-tiltb" id="fl-tilt" type="button" hidden>Handy neigen zum Lenken</button></div>
         <div class="fl-gim fl-right">
           <div class="fl-pad fl-pad2" id="fl-pad2" aria-hidden="true"><i class="fl-axis-v"></i><i class="fl-axis-h"></i><span class="fl-knob2" id="fl-knob2"></span></div>
           <span class="hud">LENKEN</span>
@@ -349,7 +349,7 @@
   <div class="wrap"><div class="sec-head center"><h2 class="h2" data-split>Was wir von oben sehen</h2><p class="lede" data-reveal>Bilder aus Flügen unserer Piloten. Dreh den Ring mit der Maus oder dem Finger, tipp ein Bild an, um es groß zu sehen.</p></div></div>
   <div class="ring-stage" id="ring-stage"><div class="ring-in" id="ring-in"></div></div>
   <p class="hud ring-hint" id="ring-hint">← drehen →</p>
-  <dialog class="lb" id="lb"><button type="button" class="lb-x" id="lb-x" aria-label="Schließen">×</button><img id="lb-img" alt=""></dialog>
+  <dialog class="lb" id="lb"><button type="button" class="lb-x" id="lb-x" aria-label="Schließen">×</button><img loading="lazy" id="lb-img" alt="Großansicht des angetippten Bildes"></dialog>
 </section>
 
 <!-- 8 · COMMUNITY -->
@@ -407,7 +407,7 @@
   <div class="wrap ch-ctrl">
     <button class="ch-btn" type="button" id="ch-prev" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="ch-years" id="ch-years" role="group" aria-label="Jahr wählen"></div>
-    <div class="ch-bar" aria-hidden="true"><i id="ch-fill"></i><span class="ch-drone" id="ch-drone"><img src="assets/img/logo-mark.svg" alt="" width="30" height="30"></span></div>
+    <div class="ch-bar" aria-hidden="true"><i id="ch-fill"></i><span class="ch-drone" id="ch-drone"><img loading="lazy" src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="30" height="30"></span></div>
     <button class="ch-btn" type="button" id="ch-next" aria-label="Weiter"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
 </section>
@@ -417,15 +417,15 @@
   <div class="ay-pin">
     <canvas class="ay-sky" id="ay-sky" aria-hidden="true"></canvas>
     <div class="ay-moon" aria-hidden="true"></div>
-    <img class="ay-hello" src="assets/img/partner/alien-hello.webp" alt="" width="279" height="460" aria-hidden="true">
+    <img loading="lazy" class="ay-hello" src="assets/img/partner/alien-hello.webp" alt="ayedo-Alien schaut um die Ecke" width="279" height="460">
     <svg class="ay-land" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 200 L120 180 L210 196 L300 150 L380 172 L470 120 L520 128 L560 60 L572 60 L576 20 L600 20 L604 60 L618 60 L660 130 L760 150 L860 110 L960 160 L1080 140 L1180 176 L1300 150 L1420 186 L1600 170 L1600 260 L0 260Z"/></svg>
     <div class="ay-stage" id="ay-stage" aria-hidden="true">
       
-      <div class="ay-rock"><img class="ay-a ay-plat" src="assets/img/partner/alien-platform.webp" alt="" width="400" height="647"><i class="ay-thrust"></i></div>
-      <img class="ay-a ay-tools" src="assets/img/partner/alien-tools.webp" alt="" width="308" height="591">
-      <img class="ay-a ay-jug" src="assets/img/partner/alien-juggle.webp" alt="" width="394" height="574">
-      <img class="ay-a ay-fpv" src="assets/img/partner/fpv-alien.webp" alt="" width="252" height="354"><img class="ay-quad" src="assets/img/partner/fpv-alien-quad.webp" alt="" width="186" height="165">
-      <img class="ay-a ay-dir" src="assets/img/partner/alien-dirigent.webp" alt="" width="443" height="634">
+      <div class="ay-rock"><img loading="lazy" class="ay-a ay-plat" src="assets/img/partner/alien-platform.webp" alt="ayedo-Alien auf einer Mondplattform" width="400" height="647"><i class="ay-thrust"></i></div>
+      <img loading="lazy" class="ay-a ay-tools" src="assets/img/partner/alien-tools.webp" alt="ayedo-Alien mit Werkzeug in der Hand" width="308" height="591">
+      <img loading="lazy" class="ay-a ay-jug" src="assets/img/partner/alien-juggle.webp" alt="ayedo-Alien jongliert mit Containern" width="394" height="574">
+      <img loading="lazy" class="ay-a ay-fpv" src="assets/img/partner/fpv-alien.webp" alt="ayedo-Maskottchen: Alien mit FPV-Brille und Funke" width="252" height="354"><img loading="lazy" class="ay-quad" src="assets/img/partner/fpv-alien-quad.webp" alt="Kleine FPV-Drohne von oben" width="186" height="165">
+      <img loading="lazy" class="ay-a ay-dir" src="assets/img/partner/alien-dirigent.webp" alt="ayedo-Alien als Dirigent" width="443" height="634">
       <div class="ay-gear" id="ay-gear"></div>
       <canvas class="ay-swarm" id="ay-swarm"></canvas>
     </div>
@@ -435,7 +435,7 @@
       <p class="lede ay-sub" id="ay-sub">Seit Februar 2025 fliegt Ayedo mit uns.</p>
     </div>
     <div class="ay-end" id="ay-end">
-      <img class="ay-logo" src="assets/img/partner/ayedo-logo.webp" alt="ayedo" width="750" height="249">
+      <img loading="lazy" class="ay-logo" src="assets/img/partner/ayedo-logo.webp" alt="ayedo" width="750" height="249">
       <p>Danke an Ayedo für die Unterstützung des Vereins. Ayedo ist ein Cloud-Anbieter aus Schwalbach-Hülzweiler im Saarland und seit Februar 2025 Sponsor und Partner des Flight Club Saar.</p>
       <div class="btns"><a class="btn solid" href="https://ayedo.de/" target="_blank" rel="noopener">ayedo.de <span class="arr">↗</span></a><a class="btn ghost" href="https://www.instagram.com/weareayedo/" target="_blank" rel="noopener">@weareayedo <span class="arr">↗</span></a></div>
     </div>
@@ -469,7 +469,7 @@
     </div>
     <div class="card3d" id="card3d" aria-hidden="true">
       <div class="mcard">
-        <div class="mc-top"><img src="assets/img/logo-mark.svg" alt="" width="54" height="54"><span>Mitgliedskarte<br><b>2026</b></span></div>
+        <div class="mc-top"><img loading="lazy" src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="54" height="54"><span>Mitgliedskarte<br><b>2026</b></span></div>
         <div class="mc-name">Dein Name</div>
         <div class="mc-alias">Dein Pilotenname</div>
         <div class="mc-bot"><span>Flight Club Saar e. V.</span><span>Mitglied 2026</span></div>
@@ -479,6 +479,7 @@
   </div>
 </section>
 
+<nav class="weiter wrap" aria-label="Passt dazu"><p>Passt dazu</p><ul><li><a href="hallenfliegen.html">Hallenfliegen mit Tiny Whoops im Saarland <span aria-hidden="true">→</span></a></li><li><a href="mitglied.html">Mitglied im FPV-Verein werden <span aria-hidden="true">→</span></a></li><li><a href="spots.html">FPV-Spots im Saarland auf der Karte <span aria-hidden="true">→</span></a></li><li><a href="regeln.html">Drohnenführerschein und Regeln <span aria-hidden="true">→</span></a></li></ul></nav>
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -501,8 +502,8 @@
 <script src="assets/lib/InertiaPlugin.min.js"></script>
 <script src="assets/lib/DrawSVGPlugin.min.js"></script>
 <script src="assets/lib/MotionPathPlugin.min.js"></script>
-<script src="assets/js/fcs.js?v=dfc2b51b"></script>
-<script src="assets/js/home.js?v=1a18afaa"></script>
+<script src="assets/js/fcs.js?v=2d11c857"></script>
+<script src="assets/js/home.js?v=8925ef31"></script>
 <script src="assets/js/game.js?v=67ce3999"></script>
 </body>
 </html>

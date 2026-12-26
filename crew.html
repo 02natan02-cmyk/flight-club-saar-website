@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fcs.css?v=d6935329">
+<link rel="stylesheet" href="assets/css/fcs.css?v=8080cc9b">
 <script data-goatcounter="https://flightclub-saar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Start","item":"https://flightclub-saar.de/"},{"@type":"ListItem","position":2,"name":"Die Crew","item":"https://flightclub-saar.de/crew.html"}]}</script>
 <link rel="stylesheet" href="assets/css/crew.css?v=be2109fb">
@@ -25,7 +25,7 @@
 <body>
 <a class="sr" href="#inhalt">Zum Inhalt springen</a>
 <header class="nav">
-  <a class="brand" href="index.html"><span class="sr">Startseite: </span><img src="assets/img/logo-mark.svg" alt="" width="44" height="44"><span>Flight Club<small>Saar e. V.</small></span></a>
+  <a class="brand" href="index.html"><span class="sr">Startseite: </span><img src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="44" height="44"><span>Flight Club<small>Saar e. V.</small></span></a>
   <nav class="nav-links" aria-label="Hauptmenü"><a href="hallenfliegen.html">Hallenfliegen</a><a href="spots.html">Spots</a><a href="simulator.html">Simulator</a><a href="wissen.html">FPV lernen</a><a href="studio.html">Clip-Studio</a><a href="crew.html" aria-current=page>Crew</a></nav>
   <button class="nav-login" type="button" data-login aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path class="sh" d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="nl-t">Login</span></button>
   <button class="nav-kontakt" type="button" data-kontakt aria-haspopup="dialog" aria-label="Kontakt aufnehmen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><span class="nk-t">Kontakt</span></button>
@@ -36,7 +36,7 @@
 <main id="inhalt">
 <!-- SEITENKOPF -->
 <section class="pagehead cw-head">
-  <video class="bgvid" data-auto muted loop playsinline preload="metadata" poster="media/schiff.webp" data-src="media/schiff.mp4" aria-hidden="true"></video>
+  <video class="bgvid" data-auto data-tap muted loop playsinline preload="none" poster="media/schiff.webp" data-src="media/schiff.mp4" aria-hidden="true"></video>
   <div class="scanlines" aria-hidden="true"></div><div class="vignette" aria-hidden="true"></div><div class="osd-frame" aria-hidden="true"><i></i></div>
   <div class="osd cw-osd-l" aria-hidden="true"><span class="blink" style="color:var(--red)">●</span> REC · CREW-KANAL</div>
   <div class="osd cw-osd-r" aria-hidden="true"><b id="cw-clock">00:00</b></div>
@@ -62,9 +62,9 @@
   <div class="wrap">
     <a class="csc" href="studio.html">
       <span class="csc-vis" aria-hidden="true">
-        <video data-auto muted loop playsinline preload="none" poster="media/hero-s.webp" data-src="media/hero-s.mp4"></video>
-        <img class="csc-logo" src="assets/img/sticker/vereinslogo.svg" alt="" width="808" height="555">
-        <img class="csc-ayedo" src="assets/img/partner/ayedo-logo.webp" alt="" width="750" height="249">
+        <video data-auto data-tap="hover" muted loop playsinline preload="none" poster="media/hero-s.webp" data-src="media/hero-s.mp4"></video>
+        <img class="csc-logo" src="assets/img/sticker/vereinslogo.svg" alt="Vereinslogo Flight Club Saar" width="808" height="555">
+        <img class="csc-ayedo" src="assets/img/partner/ayedo-logo.webp" alt="Logo ayedo, Sponsor des Vereins" width="750" height="249">
         <span class="csc-rec hud"><i></i>REC</span>
         <span class="osd-frame"><i></i></span>
       </span>
@@ -133,7 +133,7 @@
           <label class="chip"><input type="checkbox" value="Bando"><span>Bando</span></label>
         </div><input type="hidden" name="Stil" id="pf-stil-v"></div>
         <div class="field"><span class="lbl">Profilbild <small>optional</small></span>
-          <label class="drop pdrop" id="pf-drop"><input type="file" accept="image/*" id="pf-pic" aria-label="Profilbild wählen"><span class="drop-in"><b>Foto wählen</b><span>wird vor dem Senden auf 800 Pixel verkleinert</span></span><img id="pf-prev" alt="Vorschau deines Profilbilds" width="800" height="600" hidden></label>
+          <label class="drop pdrop" id="pf-drop"><input type="file" accept="image/*" id="pf-pic" aria-label="Profilbild wählen"><span class="drop-in"><b>Foto wählen</b><span>wird vor dem Senden auf 800 Pixel verkleinert</span></span><img loading="lazy" id="pf-prev" alt="Vorschau deines Profilbilds" width="800" height="600" hidden></label>
         </div>
         <details class="fold pf-more">
           <summary>Mehr angeben: Gear, Social Media, Kontakt <small>optional</small></summary>
@@ -164,8 +164,8 @@
           <div class="card3 pcard" id="pcard">
            <div class="c3-in">
             <div class="c3-f c3-front">
-              <div class="mc-top"><img src="assets/img/logo-mark.svg" alt="" width="44" height="44"><span>Mitgliedskarte<br><b>2026</b></span></div>
-              <div class="pc-mid"><div class="pc-av" id="pc-av"><img id="pc-img" alt="" width="70" height="70" hidden><span id="pc-ini">?</span></div>
+              <div class="mc-top"><img loading="lazy" src="assets/img/logo-mark.svg" alt="Logo Flight Club Saar" width="44" height="44"><span>Mitgliedskarte<br><b>2026</b></span></div>
+              <div class="pc-mid"><div class="pc-av" id="pc-av"><img loading="lazy" id="pc-img" alt="Profilbild in der Vorschau" width="70" height="70" hidden><span id="pc-ini">?</span></div>
                 <div><div class="mc-name" id="pc-name">Dein Name</div><div class="mc-alias" id="pc-alias">Dein Pilotenname</div></div></div>
               <div class="mc-bot"><span>Flight Club Saar e. V.</span><span class="mc-role">Mitglied</span></div>
               <i class="mc-shine"></i>
@@ -208,7 +208,7 @@
         <button class="btn ghost pin-more" type="button" id="pin-more" hidden>Ältere Beiträge zeigen</button>
         <div class="nosig" id="nosig" hidden>
           <canvas id="nosig-cv" aria-hidden="true"></canvas>
-          <img class="nosig-logo" src="assets/img/logo.svg" alt="" aria-hidden="true" width="768" height="515">
+          <img loading="lazy" class="nosig-logo" src="assets/img/logo.svg" alt="Logo Flight Club Saar e. V." width="768" height="515">
           <div class="nosig-in">
             <p class="nosig-ch hud" aria-hidden="true">SUCHE <b id="ns-ch">R1</b> · <span id="ns-f">5658</span> MHz</p>
             <p class="nosig-h">Kein Signal</p>
@@ -227,7 +227,7 @@
           <div class="field"><label for="pw-name">Name oder Pilotenname</label><input id="pw-name" name="Name" required minlength="2" maxlength="40" autocomplete="nickname"><span class="err">Bitte einen Namen eingeben.</span></div>
           <div class="field"><label for="pw-txt">Dein Beitrag</label><textarea id="pw-txt" name="Beitrag" required maxlength="800" placeholder="Was gibt es Neues?" aria-describedby="pw-cnt-h"></textarea><span class="hint" id="pw-cnt-h"><span id="pw-cnt">0</span> von 800 Zeichen</span><span class="err">Bitte ein paar Worte schreiben.</span></div>
           <div class="field"><span class="lbl">Foto <small>optional</small></span>
-            <label class="drop pwdrop" id="pw-drop"><input type="file" accept="image/*" id="pw-pic" aria-label="Foto wählen"><span class="drop-in"><b>Foto wählen</b><span>oder hierher ziehen</span></span><img id="pw-prev" alt="Vorschau des Fotos" width="800" height="600" hidden></label>
+            <label class="drop pwdrop" id="pw-drop"><input type="file" accept="image/*" id="pw-pic" aria-label="Foto wählen"><span class="drop-in"><b>Foto wählen</b><span>oder hierher ziehen</span></span><img loading="lazy" id="pw-prev" alt="Vorschau des Fotos" width="800" height="600" hidden></label>
             <button class="pw-x" type="button" id="pw-x" hidden>Foto entfernen</button>
             <span class="hint pw-fmsg" id="pw-fmsg" aria-live="polite"></span>
           </div>
@@ -244,6 +244,7 @@
   </div>
 </section>
 
+<nav class="weiter wrap" aria-label="Passt dazu"><p>Passt dazu</p><ul><li><a href="markt.html">Drohnenteile suchen und bieten <span aria-hidden="true">→</span></a></li><li><a href="mitglied.html">Mitglied im FPV-Verein werden <span aria-hidden="true">→</span></a></li><li><a href="hallenfliegen.html">Hallenfliegen mit Tiny Whoops im Saarland <span aria-hidden="true">→</span></a></li></ul></nav>
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -266,7 +267,7 @@
 <script src="assets/lib/InertiaPlugin.min.js"></script>
 <script src="assets/lib/DrawSVGPlugin.min.js"></script>
 <script src="assets/lib/MotionPathPlugin.min.js"></script>
-<script src="assets/js/fcs.js?v=dfc2b51b"></script>
-<script src="assets/js/crew.js?v=8b6a3f1f"></script>
+<script src="assets/js/fcs.js?v=2d11c857"></script>
+<script src="assets/js/crew.js?v=446a96ab"></script>
 </body>
 </html>

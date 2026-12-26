@@ -460,9 +460,20 @@ if (location.protocol === 'http:' && !/^(localhost|127\.|0\.0\.0\.0|\[::1\])/.te
     const vs = $$('video[data-auto]'); if (!vs.length) return;
     const io = new IntersectionObserver(es => es.forEach(e => {
       const v = e.target;
+      if (v.hasAttribute('data-tap') && !v.getAttribute('src')) return;
       if (e.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!RM) v.play().catch(() => {}); } else v.pause();
     }), { rootMargin: '200px 0px' });
-    vs.forEach(v => { v.muted = true; v.playsInline = true; io.observe(v); });
+    vs.forEach(v => { v.muted = true; v.playsInline = true; io.observe(v); if (v.hasAttribute('data-tap')) videoTipp(v); });
+  }
+
+  /* Videos ganz oben laden erst auf Tipp, bis dahin steht das Vorschaubild (schneller am Handy). data-tap="hover": Vorschau in einem Link, lädt beim Darüberfahren */
+  function videoTipp(v) {
+    const start = () => { if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); };
+    if (v.dataset.tap === 'hover') { const a = v.closest('a'); if (a) a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') start(); }, { once: true }); return; }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'vtap'; b.textContent = '▶ Video';
+    b.setAttribute('aria-label', 'Video abspielen');
+    b.addEventListener('click', () => { start(); b.remove(); });
+    (v.parentElement.querySelector('.wrap') || v.parentElement).appendChild(b);
   }
 
   /* Kleiner Entwurfs-Hinweis unten links: klappt nach ein paar Sekunden zu einem Punkt zusammen */

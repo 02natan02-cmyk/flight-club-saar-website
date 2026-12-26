@@ -186,7 +186,7 @@
       const back = [c.seit ? `<span>FPV seit <b>${esc(c.seit)}</b></span>` : '', c.stil ? `<span>Stil <b>${esc(c.stil)}</b></span>` : '', c.ort ? `<span>Aus <b>${esc(c.ort)}</b></span>` : ''].filter(Boolean).join('') || '<span>Mitglied im Flight Club Saar</span>';
       return `<div class="card3${c.v ? ' v' : ''}" tabindex="0" role="button" aria-pressed="false"><span class="sr">Karte umdrehen: </span><div class="c3-in">
         <div class="c3-f c3-front">${c.nr ? top.replace('Mitgliedskarte<br><b>2026</b>', `Mitgliedskarte 2026<br><b>Nr. ${esc(c.nr)}</b>`) : top}
-        ${c.img ? `<img class="mc-ph" src="${esc(c.img)}" alt="" loading="lazy" width="400" height="400">` : ''}<div style="align-self:end"><div class="mc-name">${esc(name)}</div><div class="mc-alias">${esc(alias)}</div></div>
+        ${c.img ? `<img class="mc-ph" src="${esc(c.img)}" alt="Foto von ${esc(name)}" loading="lazy" width="400" height="400">` : ''}<div style="align-self:end"><div class="mc-name">${esc(name)}</div><div class="mc-alias">${esc(alias)}</div></div>
         <div class="mc-bot"><span>Flight Club Saar e. V.</span><span class="mc-role">${esc(c.r || 'Mitglied')}</span></div><i class="mc-shine"></i></div>
         <div class="c3-f c3-back"><div class="cc-b">${back}</div></div></div></div>`;
     }).join('') + (rest > 0 ? `<div class="card3 more" tabindex="0" role="button" aria-pressed="false"><span class="sr">Karte umdrehen: </span><div class="c3-in"><div class="c3-f c3-front">${top}<div style="align-self:end"><div class="mc-name">+${rest}</div><div class="mc-alias">weitere Piloten</div></div><div class="mc-bot"><span>Flight Club Saar e. V.</span><span class="mc-role">Crew 2026</span></div><i class="mc-shine"></i></div><div class="c3-f c3-back"><div class="cc-b"><span>Dabei und bezahlt. Wer mit Namen hierher möchte, ergänzt einfach sein Profil.</span></div></div></div></div>` : '') + '<a class="card3 free" href="#profil"><div class="c3-in"><div class="c3-f c3-front"><b>+ Du?</b><span>Profil ergänzen</span></div></div></a>';
@@ -218,7 +218,7 @@
       const soc = socLinks(p), ini = esc(String(p.a || '?').charAt(0).toUpperCase());
       return `<article class="plc" data-i="${i}"><div class="plc-in">
         <button type="button" class="plc-f plc-front" aria-expanded="false" aria-controls="plc-b${i}">
-          <span class="plc-img">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" width="400" height="400">` : `<span>${ini}</span>`}</span>
+          <span class="plc-img">${p.img ? `<img src="${esc(p.img)}" alt="Pilotenfoto" loading="lazy" width="400" height="400">` : `<span>${ini}</span>`}</span>
           <span class="plc-a">${esc(p.a)}</span><span class="plc-seit hud">${p.seit ? 'seit ' + esc(p.seit) : '&nbsp;'}</span><span class="sr">Details zeigen</span></button>
         <div class="plc-f plc-back" id="plc-b${i}">
           <p class="plc-b-a">${esc(p.a)}</p>
